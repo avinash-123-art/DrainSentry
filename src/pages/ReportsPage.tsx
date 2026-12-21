@@ -24,11 +24,14 @@ export function ReportsPage() {
     );
   }
 
-  const exports = [
-    { label: 'Export Sensor Readings CSV', href: '/api/reports/export?type=readings' },
-    { label: 'Export Drain Snapshot CSV', href: '/api/reports/export?type=drains' },
-    { label: 'Export Alerts CSV', href: '/api/reports/export?type=alerts' },
-    { label: 'Export Maintenance History CSV', href: '/api/reports/export?type=maintenance' },
+  const exports: Array<{
+    label: string;
+    type: 'readings' | 'drains' | 'alerts' | 'maintenance';
+  }> = [
+    { label: 'Export Sensor Readings CSV', type: 'readings' },
+    { label: 'Export Drain Snapshot CSV', type: 'drains' },
+    { label: 'Export Alerts CSV', type: 'alerts' },
+    { label: 'Export Maintenance History CSV', type: 'maintenance' },
   ];
 
   return (
@@ -60,15 +63,15 @@ export function ReportsPage() {
         </h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
           {exports.map((ex) => (
-            <a
-              key={ex.href}
-              href={ex.href}
-              download
-              className="inline-flex items-center justify-center gap-2 px-3 py-2.5 text-xs font-medium rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors whitespace-nowrap"
+            <button
+              key={ex.type}
+              type="button"
+              onClick={() => api.downloadCsv(ex.type)}
+              className="inline-flex items-center justify-center gap-2 px-3 py-2.5 text-xs font-medium rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors whitespace-nowrap cursor-pointer"
             >
               <Download className="w-3.5 h-3.5" />
               {ex.label}
-            </a>
+            </button>
           ))}
         </div>
       </section>
