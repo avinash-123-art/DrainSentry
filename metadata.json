@@ -1,0 +1,6 @@
+{
+  "name": "DrainSentry",
+  "description": "Intelligent urban drain monitoring, suspected blockage detection, flood-risk assessment, and maintenance management dashboard with simulation and ESP32 hardware integration.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
